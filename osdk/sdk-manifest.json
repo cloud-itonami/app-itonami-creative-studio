@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-creative-studio-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCreativeStudio",
+  "ontologySha256": "79d8d165ae393a9fc87e59c4a9dd228b201daf39d1dc66b7a67fea9f6f206f7e",
+  "ontologyMetadataSha256": "bcdc0050402fa29aef0378e03cca60bcb816ea97a83a04eb800d1977ff420696",
+  "sdkTreeSha256": "75653a306886b92f3a29c0eda44639697e37ac049b32dec7addd5d9b9c804d53",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2aaeb0b18a04c433503806222bb0ca8ec8eae095a88ebb649d9659fd1410b943"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "68a74111ffa840432d58da43b84e0f4f525f977dbed3d05c6086ef19414dae13"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f03d8542a05b430be0da8a2f40c736738290e2540f7a25263b0972e50c7edc33"
+    },
+    {
+      "path": "sdk/ontology/actions/approveRenderPlan.ts",
+      "sha256": "47b731a1b764228cdc107e0e8189588f0bbae7c029142a9548f695f8b6f5ec9a"
+    },
+    {
+      "path": "sdk/ontology/actions/computePlayheadPosition.ts",
+      "sha256": "0ed625d8c10efe1d2d3a85e092636501ceadb6b793d3b0284c523577f0239dba"
+    },
+    {
+      "path": "sdk/ontology/actions/generateRenderPlan.ts",
+      "sha256": "820294ef6e547dc26af5dda8d6a44a328c1f831a9fc217df645d0c96569c8807"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAsset.ts",
+      "sha256": "4e045fd08e80e45b774fd635362f09aaa6db8f161bc7692c50c237399b87ff90"
+    },
+    {
+      "path": "sdk/ontology/actions/validateMediaProject.ts",
+      "sha256": "94a0b6f662295a6d9b34f721ae2bcdd69ade6b4e44a9dc94d3227a21baaaec45"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ba0c48de7fac55d5d29716a3368effa50c2fb9ee0d24e0ceafaf79716ae7bef1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7fec6314806db0310b96f62c3849107b204ba58d165683dcf9f1f45c4776bfac"
+    },
+    {
+      "path": "sdk/ontology/objects/AssetRegistryEntry.ts",
+      "sha256": "90a615fd8645dd1f414120336ce6fa783670eb84f0bcc571178ef3b9d86aea80"
+    },
+    {
+      "path": "sdk/ontology/objects/EizoTimeline.ts",
+      "sha256": "b0e0d6eedb378ccc1d25a02da439f7813af0714bc081cbd382467bcfa4d639a7"
+    },
+    {
+      "path": "sdk/ontology/objects/MediaProject.ts",
+      "sha256": "e567459fbdd95fde4349e1fda9d46bba9f70db8f1d3e4028d6e1f800e1111452"
+    },
+    {
+      "path": "sdk/ontology/objects/OngakuProject.ts",
+      "sha256": "0a88bd996acffa4b22bfd28eb6632a78ef39a346ec0d8f7fdc236cbbf4ba475a"
+    },
+    {
+      "path": "sdk/ontology/objects/PlayheadPosition.ts",
+      "sha256": "92f4706e64cd3e7a4f036f3a01e69f197971381f3c6da2c34d8a2d2ec90f29e6"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderPlan.ts",
+      "sha256": "63211b82ab134d737b9964ae0dde882b8326cbe10a01184316ea5f95ce912073"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
