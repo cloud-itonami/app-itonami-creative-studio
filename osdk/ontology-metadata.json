@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-render-plan": {
       "apiName": "approve-render-plan",
-      "description": "Marks a render plan as approved for execution by the browser or fleet host.",
+      "description": "Marks a render plan as approved, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE posture.",
       "displayName": "Approve Render Plan",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commandVector": {
           "dataType": {
             "type": "string"
@@ -47,6 +56,15 @@
           "required": true,
           "typeClasses": []
         },
+        "estimatedDurationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationSeconds",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -73,15 +91,6 @@
               }
             }
           }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -124,7 +133,16 @@
           },
           "description": "",
           "displayName": "IsApproved",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "outputPath": {
@@ -134,6 +152,15 @@
           "description": "",
           "displayName": "OutputPath",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "compute-playhead-position": {
       "apiName": "compute-playhead-position",
-      "description": "Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position.",
+      "description": "Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position.",
       "displayName": "Compute Playhead Position",
       "operations": [
         {
@@ -169,6 +196,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,12 +268,12 @@
             }
           }
         },
-        "frameNumber": {
+        "frame": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "FrameNumber",
+          "displayName": "Frame",
           "required": true,
           "typeClasses": []
         },
@@ -276,12 +321,30 @@
           "required": false,
           "typeClasses": []
         },
-        "secondsOffset": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "seconds": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SecondsOffset",
+          "displayName": "Seconds",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +381,7 @@
     },
     "generate-render-plan": {
       "apiName": "generate-render-plan",
-      "description": "Invokes media/render-plan to produce a pure-data ffmpeg command vector for a given media project and output path.",
+      "description": "Produces a pure ffmpeg command vector from the media project, timeline, and music session without side effects.",
       "displayName": "Generate Render Plan",
       "operations": [
         {
@@ -327,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commandVector": {
           "dataType": {
             "type": "string"
@@ -363,6 +435,15 @@
           "required": true,
           "typeClasses": []
         },
+        "estimatedDurationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationSeconds",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -389,15 +470,6 @@
               }
             }
           }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -440,7 +512,16 @@
           },
           "description": "",
           "displayName": "IsApproved",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "outputPath": {
@@ -450,6 +531,15 @@
           "description": "",
           "displayName": "OutputPath",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +566,7 @@
     },
     "register-asset": {
       "apiName": "register-asset",
-      "description": "Registers a new asset in the :media/assets registry for resolution by media projects.",
+      "description": "Registers a new media asset into the :media/assets registry for resolution by media projects.",
       "displayName": "Register Asset",
       "operations": [
         {
@@ -501,6 +591,15 @@
           "description": "",
           "displayName": "AssetType",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -601,12 +700,30 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -634,7 +751,7 @@
     },
     "validate-media-project": {
       "apiName": "validate-media-project",
-      "description": "Runs media/validate-project on a media project to check structural integrity and sync constraints.",
+      "description": "Runs kami.media-project validation on the project, computing the validationDigest and checking timeline/music sync integrity.",
       "displayName": "Validate Media Project",
       "operations": [
         {
@@ -643,6 +760,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,6 +858,24 @@
             }
           }
         },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "outputFps": {
           "dataType": {
             "type": "integer"
@@ -768,6 +912,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-creative-studio under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AssetRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -916,7 +1061,7 @@
           "cardinality": "ONE",
           "displayName": "referencingProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MediaProject.references-asset.AssetRegistryEntry",
+          "linkTypeRid": "ri.MediaProject.media-project-references-asset.AssetRegistryEntry",
           "objectTypeApiName": "MediaProject",
           "status": "ACTIVE"
         }
@@ -925,7 +1070,7 @@
         "aliases": [],
         "apiName": "AssetRegistryEntry",
         "datasources": [],
-        "description": "An entry in the :media/assets registry used to resolve asset IDs referenced by media projects.",
+        "description": "A single media asset resolved through :media/assets, referenced by the media project and timeline.",
         "displayName": "Asset Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -953,6 +1098,18 @@
             },
             "displayName": "AssetType",
             "rid": "ri.AssetRegistryEntry.assetType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AssetRegistryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1031,12 +1188,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AssetRegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.AssetRegistryEntry.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AssetRegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1077,7 +1258,7 @@
     "EizoTimeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1086,12 +1267,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "bindingProject",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "bindingProject",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MediaProject.binds-timeline.EizoTimeline",
+          "linkTypeRid": "ri.MediaProject.media-project-has-timeline.EizoTimeline",
           "objectTypeApiName": "MediaProject",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "playheadPositions",
+          "cardinality": "MANY",
+          "displayName": "playheadPositions",
+          "linkTypeRid": "ri.EizoTimeline.eizo-timeline-has-playhead-position.PlayheadPosition",
+          "objectTypeApiName": "PlayheadPosition",
           "status": "ACTIVE"
         }
       ],
@@ -1099,7 +1288,7 @@
         "aliases": [],
         "apiName": "EizoTimeline",
         "datasources": [],
-        "description": "A canonical kami-eizo-timeline video EDL preserving integer frames on the video side.",
+        "description": "The canonical kami-eizo-timeline video EDL preserving integer frames on the video side.",
         "displayName": "Eizo Timeline",
         "icon": {
           "color": "#2D72D2",
@@ -1109,6 +1298,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EizoTimeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1181,12 +1382,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModified",
-            "rid": "ri.EizoTimeline.lastModified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EizoTimeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EizoTimeline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1211,6 +1424,18 @@
             },
             "displayName": "TotalFrames",
             "rid": "ri.EizoTimeline.totalFrames",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TrackCount",
+            "rid": "ri.EizoTimeline.trackCount",
             "status": {
               "type": "active"
             },
@@ -1251,7 +1476,7 @@
     "MediaProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1260,18 +1485,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "boundTimelines",
+          "apiName": "timelines",
           "cardinality": "MANY",
-          "displayName": "boundTimelines",
-          "linkTypeRid": "ri.MediaProject.binds-timeline.EizoTimeline",
+          "displayName": "timelines",
+          "linkTypeRid": "ri.MediaProject.media-project-has-timeline.EizoTimeline",
           "objectTypeApiName": "EizoTimeline",
           "status": "ACTIVE"
         },
         {
-          "apiName": "boundSessions",
+          "apiName": "musicSessions",
           "cardinality": "MANY",
-          "displayName": "boundSessions",
-          "linkTypeRid": "ri.MediaProject.binds-ongaku-session.OngakuProject",
+          "displayName": "musicSessions",
+          "linkTypeRid": "ri.MediaProject.media-project-has-music-session.OngakuProject",
           "objectTypeApiName": "OngakuProject",
           "status": "ACTIVE"
         },
@@ -1279,7 +1504,7 @@
           "apiName": "referencedAssets",
           "cardinality": "MANY",
           "displayName": "referencedAssets",
-          "linkTypeRid": "ri.MediaProject.references-asset.AssetRegistryEntry",
+          "linkTypeRid": "ri.MediaProject.media-project-references-asset.AssetRegistryEntry",
           "objectTypeApiName": "AssetRegistryEntry",
           "status": "ACTIVE"
         },
@@ -1287,16 +1512,26 @@
           "apiName": "renderPlans",
           "cardinality": "MANY",
           "displayName": "renderPlans",
-          "linkTypeRid": "ri.MediaProject.produces-render-plan.RenderPlan",
+          "linkTypeRid": "ri.MediaProject.media-project-produces-render-plan.RenderPlan",
           "objectTypeApiName": "RenderPlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "playheadPositions",
-          "cardinality": "MANY",
-          "displayName": "playheadPositions",
-          "linkTypeRid": "ri.MediaProject.tracks-playhead.PlayheadPosition",
-          "objectTypeApiName": "PlayheadPosition",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-creative-studio-to-repository-anchor.MediaProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-creative-studio-to-canonical-parent.MediaProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1304,7 +1539,7 @@
         "aliases": [],
         "apiName": "MediaProject",
         "datasources": [],
-        "description": "A kami.media-project/v1 document that binds a canonical kami-eizo-timeline video EDL to a kami-ongaku-project DAW session without copying either model.",
+        "description": "A kami.media-project/v1 EDN document that binds the canonical kami-eizo-timeline video EDL to the kami-ongaku-project DAW session without copying either model.",
         "displayName": "Media Project",
         "icon": {
           "color": "#2D72D2",
@@ -1314,6 +1549,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MediaProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1374,6 +1621,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.MediaProject.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MediaProject.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "outputFps": {
             "dataType": {
               "type": "integer"
@@ -1422,6 +1693,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MediaProject.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1456,7 +1739,7 @@
     "OngakuProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1465,11 +1748,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "bindingProject",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "bindingProject",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MediaProject.binds-ongaku-session.OngakuProject",
+          "linkTypeRid": "ri.MediaProject.media-project-has-music-session.OngakuProject",
           "objectTypeApiName": "MediaProject",
           "status": "ACTIVE"
         }
@@ -1478,7 +1761,7 @@
         "aliases": [],
         "apiName": "OngakuProject",
         "datasources": [],
-        "description": "A canonical kami-ongaku-project DAW session preserving integer ticks on the music side.",
+        "description": "The canonical kami-ongaku-project DAW session preserving integer ticks on the music side.",
         "displayName": "Ongaku Project",
         "icon": {
           "color": "#2D72D2",
@@ -1488,6 +1771,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OngakuProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1548,24 +1843,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModified",
-            "rid": "ri.OngakuProject.lastModified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OngakuProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionName": {
+          "projectName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionName",
-            "rid": "ri.OngakuProject.sessionName",
+            "displayName": "ProjectName",
+            "rid": "ri.OngakuProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OngakuProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1590,6 +1897,18 @@
             },
             "displayName": "TotalTicks",
             "rid": "ri.OngakuProject.totalTicks",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TrackCount",
+            "rid": "ri.OngakuProject.trackCount",
             "status": {
               "type": "active"
             },
@@ -1630,7 +1949,7 @@
     "PlayheadPosition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1639,12 +1958,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedProject",
+          "apiName": "sourceTimeline",
           "cardinality": "ONE",
-          "displayName": "trackedProject",
+          "displayName": "sourceTimeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MediaProject.tracks-playhead.PlayheadPosition",
-          "objectTypeApiName": "MediaProject",
+          "linkTypeRid": "ri.EizoTimeline.eizo-timeline-has-playhead-position.PlayheadPosition",
+          "objectTypeApiName": "EizoTimeline",
           "status": "ACTIVE"
         }
       ],
@@ -1652,7 +1971,7 @@
         "aliases": [],
         "apiName": "PlayheadPosition",
         "datasources": [],
-        "description": "A derived transport position from media/playhead providing frame, SMPTE, seconds, and music tick alignment.",
+        "description": "A derived transport position computed by computePlayheadPosition, providing frame, SMPTE, seconds, and music tick alignment.",
         "displayName": "Playhead Position",
         "icon": {
           "color": "#2D72D2",
@@ -1662,6 +1981,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PlayheadPosition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.PlayheadPosition.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1710,12 +2053,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameNumber": {
+          "frame": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "FrameNumber",
-            "rid": "ri.PlayheadPosition.frameNumber",
+            "displayName": "Frame",
+            "rid": "ri.PlayheadPosition.frame",
             "status": {
               "type": "active"
             },
@@ -1746,12 +2089,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "secondsOffset": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PlayheadPosition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PlayheadPosition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seconds": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SecondsOffset",
-            "rid": "ri.PlayheadPosition.secondsOffset",
+            "displayName": "Seconds",
+            "rid": "ri.PlayheadPosition.seconds",
             "status": {
               "type": "active"
             },
@@ -1804,7 +2171,7 @@
     "RenderPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1817,7 +2184,7 @@
           "cardinality": "ONE",
           "displayName": "sourceProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MediaProject.produces-render-plan.RenderPlan",
+          "linkTypeRid": "ri.MediaProject.media-project-produces-render-plan.RenderPlan",
           "objectTypeApiName": "MediaProject",
           "status": "ACTIVE"
         }
@@ -1826,7 +2193,7 @@
         "aliases": [],
         "apiName": "RenderPlan",
         "datasources": [],
-        "description": "A pure-data ffmpeg command vector produced by media/render-plan; the browser or fleet host owns file access and process execution.",
+        "description": "A pure ffmpeg command vector produced by generateRenderPlan, remaining deterministic and side-effect-free.",
         "displayName": "Render Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2203,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commandVector": {
             "dataType": {
               "type": "string"
@@ -1884,24 +2263,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "estimatedDurationSeconds": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.RenderPlan.executionMode",
+            "displayName": "EstimatedDurationSeconds",
+            "rid": "ri.RenderPlan.estimatedDurationSeconds",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
+          "executionMode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "GeneratedAt",
-            "rid": "ri.RenderPlan.generatedAt",
+            "displayName": "ExecutionMode",
+            "rid": "ri.RenderPlan.executionMode",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2311,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "outputPath": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OutputPath",
             "rid": "ri.RenderPlan.outputPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2377,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiCreativeStudioGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiCreativeStudioGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-creative-studio-to-repository-anchor.MediaProject",
+          "objectTypeApiName": "MediaProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiCreativeStudioDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiCreativeStudioDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-creative-studio-to-canonical-parent.MediaProject",
+          "objectTypeApiName": "MediaProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCreativeStudio",
-    "description": "Ontology for the KAMI Creative Studio integrated video-and-music composer, binding kami-eizo-timeline video EDLs to kami-ongaku-project DAW sessions through canonical media-project documents.",
-    "displayName": "KAMI Creative Studio Ontology",
+    "description": "Governs the integrated video-and-music composition pipeline where kami.media-project EDN documents bind canonical eizo-timeline video EDLs to ongaku-project DAW sessions through validated asset regist",
+    "displayName": "Kami Creative Studio Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-creative-studio-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

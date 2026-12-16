@@ -17,15 +17,18 @@ import type {
 
 export namespace RenderPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'commandVector'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedDurationSeconds'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
     | 'isApproved'
+    | 'ontologyVerificationState'
     | 'outputPath'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace RenderPlan {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +70,15 @@ export namespace RenderPlan {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EstimatedDurationSeconds'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly estimatedDurationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'ExecutionMode'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace RenderPlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OutputPath'
      */
     readonly outputPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface RenderPlan extends $ObjectTypeDefinition {
     strictProps: RenderPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderPlan';
-    description: 'A pure-data ffmpeg command vector produced by media/render-plan; the browser or fleet host owns file access and process execution.';
+    description: 'A pure ffmpeg command vector produced by generateRenderPlan, remaining deterministic and side-effect-free.';
     displayName: 'Render Plan';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface RenderPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceProject: $ObjectMetadata.Link<MediaProject, false>;
@@ -151,6 +172,12 @@ export interface RenderPlan extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +205,15 @@ export interface RenderPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EstimatedDurationSeconds'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      estimatedDurationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'ExecutionMode'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface RenderPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OutputPath'
        */
       outputPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

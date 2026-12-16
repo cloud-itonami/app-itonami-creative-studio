@@ -23,6 +23,12 @@ export namespace registerAsset {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,11 +65,23 @@ export namespace registerAsset {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,14 @@ export namespace registerAsset {
   };
 
   /**
-   * Registers a new asset in the :media/assets registry for resolution by media projects.
+   * Registers a new media asset into the :media/assets registry for resolution by media projects.
    */
   export interface Params {
     readonly assetName: ActionParam.PrimitiveType<'string'>;
 
     readonly assetType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +119,11 @@ export namespace registerAsset {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerAsset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new asset in the :media/assets registry for resolution by media projects.
+     * Registers a new media asset into the :media/assets registry for resolution by media projects.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAsset.Params,
@@ -124,7 +148,7 @@ export namespace registerAsset {
 }
 
 /**
- * Registers a new asset in the :media/assets registry for resolution by media projects.
+ * Registers a new media asset into the :media/assets registry for resolution by media projects.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -132,20 +156,23 @@ export namespace registerAsset {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} assetName
  * @param {ActionParam.PrimitiveType<"string">} assetType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} fileSizeBytes
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerAsset extends ActionDefinition<registerAsset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAsset';
-    description: 'Registers a new asset in the :media/assets registry for resolution by media projects.';
+    description: 'Registers a new media asset into the :media/assets registry for resolution by media projects.';
     displayName: 'Register Asset';
     modifiedEntities: {
       AssetRegistryEntry: {

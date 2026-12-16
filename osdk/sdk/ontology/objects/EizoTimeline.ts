@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MediaProject } from './MediaProject.js';
+import type { PlayheadPosition } from './PlayheadPosition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace EizoTimeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frameRate'
     | 'governanceStatus'
-    | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'timelineName'
     | 'totalFrames'
+    | 'trackCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bindingProject: $SingleLinkAccessor<MediaProject>;
+    readonly parentProject: $SingleLinkAccessor<MediaProject>;
+    readonly playheadPositions: PlayheadPosition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +84,15 @@ export namespace EizoTimeline {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +105,12 @@ export namespace EizoTimeline {
      *   display name: 'TotalFrames'
      */
     readonly totalFrames: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrackCount'
+     */
+    readonly trackCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface EizoTimeline extends $ObjectTypeDefinition {
     strictProps: EizoTimeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EizoTimeline';
-    description: 'A canonical kami-eizo-timeline video EDL preserving integer frames on the video side.';
+    description: 'The canonical kami-eizo-timeline video EDL preserving integer frames on the video side.';
     displayName: 'Eizo Timeline';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface EizoTimeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bindingProject: $ObjectMetadata.Link<MediaProject, false>;
+      parentProject: $ObjectMetadata.Link<MediaProject, false>;
+      playheadPositions: $ObjectMetadata.Link<PlayheadPosition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +220,15 @@ export interface EizoTimeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +241,12 @@ export interface EizoTimeline extends $ObjectTypeDefinition {
        *   display name: 'TotalFrames'
        */
       totalFrames: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrackCount'
+       */
+      trackCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

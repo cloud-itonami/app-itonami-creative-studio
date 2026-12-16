@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-creative-studio" as con
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-creative-studio-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.kamicreativestudio" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCreativeStudio" as const;
-export const ONTOLOGY_DISPLAY_NAME = "KAMI Creative Studio Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the KAMI Creative Studio integrated video-and-music composer, binding kami-eizo-timeline video EDLs to kami-ongaku-project DAW sessions through canonical media-project documents." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Kami Creative Studio Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governs the integrated video-and-music composition pipeline where kami.media-project EDN documents bind canonical eizo-timeline video EDLs to ongaku-project DAW sessions through validated asset regist" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "kamiCreativeStudioToRepositoryAnchor",
+    "fromObject": "MediaProject",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "kamiCreativeStudioToCanonicalParent",
+    "fromObject": "MediaProject",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/kami-creative-studio-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -25,6 +47,10 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "PlayheadPosition": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "register-asset": {
+    "objectType": "AssetRegistryEntry",
+    "primaryKey": "entityId"
+  },
   "validate-media-project": {
     "objectType": "MediaProject",
     "primaryKey": "entityId"
@@ -33,16 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "RenderPlan",
     "primaryKey": "entityId"
   },
-  "register-asset": {
-    "objectType": "AssetRegistryEntry",
+  "approve-render-plan": {
+    "objectType": "RenderPlan",
     "primaryKey": "entityId"
   },
   "compute-playhead-position": {
     "objectType": "PlayheadPosition",
-    "primaryKey": "entityId"
-  },
-  "approve-render-plan": {
-    "objectType": "RenderPlan",
     "primaryKey": "entityId"
   }
 } as const;

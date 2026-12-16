@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computePlayheadPosition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedAt: {
+      displayName: 'ComputedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,8 +47,8 @@ export namespace computePlayheadPosition {
       nullable: false;
       type: 'string';
     };
-    frameNumber: {
-      displayName: 'FrameNumber';
+    frame: {
+      displayName: 'Frame';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -53,8 +65,20 @@ export namespace computePlayheadPosition {
       nullable: true;
       type: 'integer';
     };
-    secondsOffset: {
-      displayName: 'SecondsOffset';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    seconds: {
+      displayName: 'Seconds';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -80,9 +104,13 @@ export namespace computePlayheadPosition {
   };
 
   /**
-   * Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position.
+   * Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,13 +119,17 @@ export namespace computePlayheadPosition {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frameNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly frame: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly musicTick?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly secondsOffset: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly seconds: ActionParam.PrimitiveType<'double'>;
 
     readonly smpteTimecode: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace computePlayheadPosition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position.
+     * Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computePlayheadPosition.Params,
@@ -124,20 +156,24 @@ export namespace computePlayheadPosition {
 }
 
 /**
- * Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position.
+ * Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} frameNumber
+ * @param {ActionParam.PrimitiveType<"integer">} frame
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"integer">} [musicTick]
- * @param {ActionParam.PrimitiveType<"double">} secondsOffset
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} seconds
  * @param {ActionParam.PrimitiveType<"string">} smpteTimecode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace computePlayheadPosition {
 export interface computePlayheadPosition extends ActionDefinition<computePlayheadPosition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computePlayheadPosition';
-    description: 'Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position.';
+    description: 'Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position.';
     displayName: 'Compute Playhead Position';
     modifiedEntities: {
       PlayheadPosition: {

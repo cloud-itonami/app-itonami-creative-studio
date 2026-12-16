@@ -17,23 +17,32 @@ import type {
 
 export namespace OngakuProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModified'
-    | 'sessionName'
+    | 'ontologyVerificationState'
+    | 'projectName'
+    | 'repositoryAnchorId'
     | 'tempoMapVersion'
     | 'totalTicks'
+    | 'trackCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bindingProject: $SingleLinkAccessor<MediaProject>;
+    readonly parentProject: $SingleLinkAccessor<MediaProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +76,21 @@ export namespace OngakuProject {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionName'
+     *   display name: 'ProjectName'
      */
-    readonly sessionName: $PropType['string'] | undefined;
+    readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +103,12 @@ export namespace OngakuProject {
      *   display name: 'TotalTicks'
      */
     readonly totalTicks: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrackCount'
+     */
+    readonly trackCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface OngakuProject extends $ObjectTypeDefinition {
     strictProps: OngakuProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OngakuProject';
-    description: 'A canonical kami-ongaku-project DAW session preserving integer ticks on the music side.';
+    description: 'The canonical kami-ongaku-project DAW session preserving integer ticks on the music side.';
     displayName: 'Ongaku Project';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface OngakuProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bindingProject: $ObjectMetadata.Link<MediaProject, false>;
+      parentProject: $ObjectMetadata.Link<MediaProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +211,21 @@ export interface OngakuProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionName'
+       *   display name: 'ProjectName'
        */
-      sessionName: $PropertyDef<'string', 'nullable', 'single'>;
+      projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +238,12 @@ export interface OngakuProject extends $ObjectTypeDefinition {
        *   display name: 'TotalTicks'
        */
       totalTicks: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrackCount'
+       */
+      trackCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

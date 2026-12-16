@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-creative-studio
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kamicreativestudio.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-creative-studio")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1493)
+    (:md/sha256 "bd9b69ae313e2fcde53be4c8be5d2c6bd85c5f57709219a605dbc966aabc5a4d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7465)
+    (:md/sha256 "494dfd597d1ee22ca7084395048b62bdfeb08c9b4253748a5d586b0e69011d6d"))
+
+)
