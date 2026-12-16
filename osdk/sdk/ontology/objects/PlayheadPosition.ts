@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MediaProject } from './MediaProject.js';
+import type { EizoTimeline } from './EizoTimeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,39 @@ import type {
 
 export namespace PlayheadPosition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameNumber'
+    | 'frame'
     | 'governanceStatus'
     | 'musicTick'
-    | 'secondsOffset'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'seconds'
     | 'smpteTimecode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedProject: $SingleLinkAccessor<MediaProject>;
+    readonly sourceTimeline: $SingleLinkAccessor<EizoTimeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedAt'
+     */
+    readonly computedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -61,9 +77,9 @@ export namespace PlayheadPosition {
     /**
      *   property status: active
      *
-     *   display name: 'FrameNumber'
+     *   display name: 'Frame'
      */
-    readonly frameNumber: $PropType['integer'] | undefined;
+    readonly frame: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +95,21 @@ export namespace PlayheadPosition {
     /**
      *   property status: active
      *
-     *   display name: 'SecondsOffset'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly secondsOffset: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Seconds'
+     */
+    readonly seconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface PlayheadPosition extends $ObjectTypeDefinition {
     strictProps: PlayheadPosition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PlayheadPosition';
-    description: 'A derived transport position from media/playhead providing frame, SMPTE, seconds, and music tick alignment.';
+    description: 'A derived transport position computed by computePlayheadPosition, providing frame, SMPTE, seconds, and music tick alignment.';
     displayName: 'Playhead Position';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface PlayheadPosition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedProject: $ObjectMetadata.Link<MediaProject, false>;
+      sourceTimeline: $ObjectMetadata.Link<EizoTimeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedAt'
+       */
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,9 +218,9 @@ export interface PlayheadPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameNumber'
+       *   display name: 'Frame'
        */
-      frameNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      frame: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +236,21 @@ export interface PlayheadPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SecondsOffset'
+       *   display name: 'OntologyVerificationState'
        */
-      secondsOffset: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Seconds'
+       */
+      seconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

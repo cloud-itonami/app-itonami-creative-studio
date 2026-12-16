@@ -5,7 +5,8 @@ import type { EizoTimeline } from './EizoTimeline.js';
 import type { OngakuProject } from './OngakuProject.js';
 import type { AssetRegistryEntry } from './AssetRegistryEntry.js';
 import type { RenderPlan } from './RenderPlan.js';
-import type { PlayheadPosition } from './PlayheadPosition.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,27 +22,38 @@ import type {
 
 export namespace MediaProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
     | 'outputFps'
     | 'outputHeight'
     | 'outputWidth'
     | 'projectName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly boundSessions: OngakuProject.ObjectSet;
-    readonly boundTimelines: EizoTimeline.ObjectSet;
-    readonly playheadPositions: PlayheadPosition.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly musicSessions: OngakuProject.ObjectSet;
     readonly referencedAssets: AssetRegistryEntry.ObjectSet;
     readonly renderPlans: RenderPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly timelines: EizoTimeline.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +87,18 @@ export namespace MediaProject {
     /**
      *   property status: active
      *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OutputFps'
      */
     readonly outputFps: $PropType['integer'] | undefined;
@@ -96,6 +120,12 @@ export namespace MediaProject {
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -138,7 +168,7 @@ export interface MediaProject extends $ObjectTypeDefinition {
     strictProps: MediaProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MediaProject';
-    description: 'A kami.media-project/v1 document that binds a canonical kami-eizo-timeline video EDL to a kami-ongaku-project DAW session without copying either model.';
+    description: 'A kami.media-project/v1 EDN document that binds the canonical kami-eizo-timeline video EDL to the kami-ongaku-project DAW session without copying either model.';
     displayName: 'Media Project';
     icon: {
       type: 'blueprint';
@@ -147,22 +177,29 @@ export interface MediaProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      boundSessions: $ObjectMetadata.Link<OngakuProject, true>;
-      boundTimelines: $ObjectMetadata.Link<EizoTimeline, true>;
-      playheadPositions: $ObjectMetadata.Link<PlayheadPosition, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      musicSessions: $ObjectMetadata.Link<OngakuProject, true>;
       referencedAssets: $ObjectMetadata.Link<AssetRegistryEntry, true>;
       renderPlans: $ObjectMetadata.Link<RenderPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      timelines: $ObjectMetadata.Link<EizoTimeline, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +233,18 @@ export interface MediaProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OutputFps'
        */
       outputFps: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -217,6 +266,12 @@ export interface MediaProject extends $ObjectTypeDefinition {
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-creative-studio")
   (:iri-base "https://itonami.cloud/ns/kami-creative-studio#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kami-creative-studio/MediaProject
     (:extends [:kotoba/Resource])
-    (:implements [:kami-creative-studio/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-creative-studio/entityId)
-    (:required [:kami-creative-studio/entityId :kami-creative-studio/projectName :kami-creative-studio/outputWidth :kami-creative-studio/outputHeight :kami-creative-studio/outputFps])
-    (:invariant "A kami.media-project/v1 document must bind exactly one eizo-timeline and one ongaku-project without copying either model.")
-    (:meaning "Canonical binding document"))
+    (:required [:kami-creative-studio/entityId :kami-creative-studio/projectName :kami-creative-studio/outputWidth :kami-creative-studio/outputHeight :kami-creative-studio/outputFps :kami-creative-studio/lastModifiedAt])
+    (:invariant "A MediaProject must bind exactly one EizoTimeline and one OngakuProject; integer frames on the video side and integer ticks on the music sid")
+    (:meaning "governed-binding"))
 
   (class :kami-creative-studio/EizoTimeline
     (:extends [:kotoba/Resource])
-    (:implements [:kami-creative-studio/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-creative-studio/entityId)
-    (:required [:kami-creative-studio/entityId :kami-creative-studio/timelineName :kami-creative-studio/totalFrames :kami-creative-studio/frameRate :kami-creative-studio/lastModified])
-    (:invariant "All temporal positions on the video side must be preserved as integer frames; seconds are derived, never substituted.")
-    (:meaning "Video EDL canonical form"))
+    (:required [:kami-creative-studio/entityId :kami-creative-studio/timelineName :kami-creative-studio/totalFrames :kami-creative-studio/frameRate :kami-creative-studio/trackCount])
+    (:invariant "Every asset referenced via :media/assets in a MediaProject must resolve to an existing AssetRegistryEntry; dangling references invalidate th")
+    (:meaning "referential-integrity"))
 
   (class :kami-creative-studio/OngakuProject
     (:extends [:kotoba/Resource])
-    (:implements [:kami-creative-studio/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-creative-studio/entityId)
-    (:required [:kami-creative-studio/entityId :kami-creative-studio/sessionName :kami-creative-studio/totalTicks :kami-creative-studio/tempoMapVersion :kami-creative-studio/lastModified])
-    (:invariant "All temporal positions on the music side must be preserved as integer ticks; a changing tempo map is never flattened by guessing.")
-    (:meaning "DAW session canonical form"))
+    (:required [:kami-creative-studio/entityId :kami-creative-studio/projectName :kami-creative-studio/totalTicks :kami-creative-studio/tempoMapVersion :kami-creative-studio/trackCount])
+    (:invariant "A RenderPlan is a pure ffmpeg command vector; it must remain deterministic and side-effect-free until explicitly approved for execution.")
+    (:meaning "side-effect-free"))
 
   (class :kami-creative-studio/AssetRegistryEntry
     (:extends [:kotoba/Resource])
-    (:implements [:kami-creative-studio/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-creative-studio/entityId)
     (:required [:kami-creative-studio/entityId :kami-creative-studio/assetName :kami-creative-studio/assetType :kami-creative-studio/fileSizeBytes :kami-creative-studio/registeredAt])
-    (:invariant "A render plan is pure data — file access and process execution are owned by the browser or fleet host, never by the plan itself.")
-    (:meaning "Pure-data render artifact"))
+    (:invariant "Seconds in a PlayheadPosition are derived for transport and sync validation only; the underlying integer frame and integer music tick are th")
+    (:meaning "transport-alignment"))
 
   (class :kami-creative-studio/RenderPlan
     (:extends [:kotoba/Resource])
-    (:implements [:kami-creative-studio/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-creative-studio/entityId)
-    (:required [:kami-creative-studio/entityId :kami-creative-studio/outputPath :kami-creative-studio/commandVector :kami-creative-studio/isApproved :kami-creative-studio/generatedAt])
-    (:invariant "Seconds are derived for transport and sync validation only; integer frames and integer ticks remain authoritative.")
-    (:meaning "Transport sync validation"))
+    (:required [:kami-creative-studio/entityId :kami-creative-studio/outputPath :kami-creative-studio/commandVector :kami-creative-studio/estimatedDurationSeconds :kami-creative-studio/isApproved])
+    (:invariant "A MediaProject transitions from VALIDATE_ONLY to VALIDATE_AND_EXECUTE only when its validationDigest matches and its RenderPlan is approved.")
+    (:meaning "admission-control"))
 
   (class :kami-creative-studio/PlayheadPosition
     (:extends [:kotoba/Resource])
-    (:implements [:kami-creative-studio/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-creative-studio/entityId)
-    (:required [:kami-creative-studio/entityId :kami-creative-studio/frameNumber :kami-creative-studio/smpteTimecode :kami-creative-studio/secondsOffset :kami-creative-studio/musicTick])
+    (:required [:kami-creative-studio/entityId :kami-creative-studio/frame :kami-creative-studio/smpteTimecode :kami-creative-studio/seconds :kami-creative-studio/musicTick :kami-creative-studio/computedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A derived transport position from media/playhead providing frame, SMPTE, seconds, and music tick alignment."))
+    (:meaning "A derived transport position computed by computePlayheadPosition, providing frame, SMPTE, seconds, and music tick alignment."))
 
-  (relation :kami-creative-studio/bindsTimeline
+  (relation :kami-creative-studio/mediaProjectHasTimeline
     (:from :kami-creative-studio/MediaProject)
     (:to :kami-creative-studio/EizoTimeline)
     (:foreign-key :kami-creative-studio/entityId))
 
-  (relation :kami-creative-studio/bindsOngakuSession
+  (relation :kami-creative-studio/mediaProjectHasMusicSession
     (:from :kami-creative-studio/MediaProject)
     (:to :kami-creative-studio/OngakuProject)
     (:foreign-key :kami-creative-studio/entityId))
 
-  (relation :kami-creative-studio/referencesAsset
+  (relation :kami-creative-studio/mediaProjectReferencesAsset
     (:from :kami-creative-studio/MediaProject)
     (:to :kami-creative-studio/AssetRegistryEntry)
     (:foreign-key :kami-creative-studio/entityId))
 
-  (relation :kami-creative-studio/producesRenderPlan
+  (relation :kami-creative-studio/mediaProjectProducesRenderPlan
     (:from :kami-creative-studio/MediaProject)
     (:to :kami-creative-studio/RenderPlan)
     (:foreign-key :kami-creative-studio/entityId))
 
-  (relation :kami-creative-studio/tracksPlayhead
-    (:from :kami-creative-studio/MediaProject)
+  (relation :kami-creative-studio/eizoTimelineHasPlayheadPosition
+    (:from :kami-creative-studio/EizoTimeline)
     (:to :kami-creative-studio/PlayheadPosition)
     (:foreign-key :kami-creative-studio/entityId))
 
-  (action :kami-creative-studio/validate-media-project
-    (:target :kami-creative-studio/MediaProject)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Runs media/validate-project on a media project to check structural integrity and sync constraints."))
+  (cross-relation :kami-creative-studio/kamiCreativeStudioToRepositoryAnchor
+    (:from :kami-creative-studio/MediaProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-creative-studio/repositoryAnchorId))
 
-  (action :kami-creative-studio/generate-render-plan
-    (:target :kami-creative-studio/RenderPlan)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Invokes media/render-plan to produce a pure-data ffmpeg command vector for a given media project and output path."))
+  (cross-relation :kami-creative-studio/kamiCreativeStudioToCanonicalParent
+    (:from :kami-creative-studio/MediaProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-creative-studio/canonicalTargetId))
 
   (action :kami-creative-studio/register-asset
     (:target :kami-creative-studio/AssetRegistryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new asset in the :media/assets registry for resolution by media projects."))
+    (:meaning "Registers a new media asset into the :media/assets registry for resolution by media projects."))
 
-  (action :kami-creative-studio/compute-playhead-position
-    (:target :kami-creative-studio/PlayheadPosition)
+  (action :kami-creative-studio/validate-media-project
+    (:target :kami-creative-studio/MediaProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position."))
+    (:meaning "Runs kami.media-project validation on the project, computing the validationDigest and checking timeline/music sync integrity."))
+
+  (action :kami-creative-studio/generate-render-plan
+    (:target :kami-creative-studio/RenderPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a pure ffmpeg command vector from the media project, timeline, and music session without side effects."))
 
   (action :kami-creative-studio/approve-render-plan
     (:target :kami-creative-studio/RenderPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a render plan as approved for execution by the browser or fleet host."))
+    (:meaning "Marks a render plan as approved, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE posture."))
+
+  (action :kami-creative-studio/compute-playhead-position
+    (:target :kami-creative-studio/PlayheadPosition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position."))
 
 )

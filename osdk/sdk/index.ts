@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AssetRegistryEntry,
   EizoTimeline,
+  RepositoryAnchor,
   MediaProject,
+  SekaiShushuDomain,
   OngakuProject,
   PlayheadPosition,
   RenderPlan,

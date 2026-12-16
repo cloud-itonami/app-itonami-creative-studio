@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-creative-studio under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objMediaProject = defineObject({
   apiName: "MediaProject",
   displayName: "Media Project",
   pluralDisplayName: "Media Projects",
-  description: "A kami.media-project/v1 document that binds a canonical kami-eizo-timeline video EDL to a kami-ongaku-project DAW session without copying either model.",
+  description: "A kami.media-project/v1 EDN document that binds the canonical kami-eizo-timeline video EDL to the kami-ongaku-project DAW session without copying either model.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,10 +138,14 @@ export const objMediaProject = defineObject({
     outputWidth: int(),
     outputHeight: int(),
     outputFps: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +155,7 @@ export const objEizoTimeline = defineObject({
   apiName: "EizoTimeline",
   displayName: "Eizo Timeline",
   pluralDisplayName: "Eizo Timelines",
-  description: "A canonical kami-eizo-timeline video EDL preserving integer frames on the video side.",
+  description: "The canonical kami-eizo-timeline video EDL preserving integer frames on the video side.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,11 +164,14 @@ export const objEizoTimeline = defineObject({
     timelineName: str(),
     totalFrames: int(),
     frameRate: int(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    trackCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,20 +181,23 @@ export const objOngakuProject = defineObject({
   apiName: "OngakuProject",
   displayName: "Ongaku Project",
   pluralDisplayName: "Ongaku Projects",
-  description: "A canonical kami-ongaku-project DAW session preserving integer ticks on the music side.",
+  description: "The canonical kami-ongaku-project DAW session preserving integer ticks on the music side.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionName: str(),
+    projectName: str(),
     totalTicks: int(),
     tempoMapVersion: int(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    trackCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,7 +207,7 @@ export const objAssetRegistryEntry = defineObject({
   apiName: "AssetRegistryEntry",
   displayName: "Asset Registry Entry",
   pluralDisplayName: "Asset Registry Entrys",
-  description: "An entry in the :media/assets registry used to resolve asset IDs referenced by media projects.",
+  description: "A single media asset resolved through :media/assets, referenced by the media project and timeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -163,10 +217,13 @@ export const objAssetRegistryEntry = defineObject({
     assetType: str(),
     fileSizeBytes: int(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,7 +233,7 @@ export const objRenderPlan = defineObject({
   apiName: "RenderPlan",
   displayName: "Render Plan",
   pluralDisplayName: "Render Plans",
-  description: "A pure-data ffmpeg command vector produced by media/render-plan; the browser or fleet host owns file access and process execution.",
+  description: "A pure ffmpeg command vector produced by generateRenderPlan, remaining deterministic and side-effect-free.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -184,12 +241,15 @@ export const objRenderPlan = defineObject({
     entityId: str(),
     outputPath: str(),
     commandVector: str(),
+    estimatedDurationSeconds: dbl(),
     isApproved: bool(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,73 +259,77 @@ export const objPlayheadPosition = defineObject({
   apiName: "PlayheadPosition",
   displayName: "Playhead Position",
   pluralDisplayName: "Playhead Positions",
-  description: "A derived transport position from media/playhead providing frame, SMPTE, seconds, and music tick alignment.",
+  description: "A derived transport position computed by computePlayheadPosition, providing frame, SMPTE, seconds, and music tick alignment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    frameNumber: int(),
+    frame: int(),
     smpteTimecode: str(),
-    secondsOffset: dbl(),
+    seconds: dbl(),
     musicTick: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    computedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkBindsTimeline = defineLink({
-  apiName: "bindsTimeline",
+export const linkMediaProjectHasTimeline = defineLink({
+  apiName: "mediaProjectHasTimeline",
   one: {
     object: objMediaProject,
     metadata: {
-      apiName: "boundTimelines",
-      displayName: "boundTimelines",
-      pluralDisplayName: "boundTimelines",
+      apiName: "timelines",
+      displayName: "timelines",
+      pluralDisplayName: "timelines",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEizoTimeline,
     metadata: {
-      apiName: "bindingProject",
-      displayName: "bindingProject",
-      pluralDisplayName: "bindingProject",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBindsOngakuSession = defineLink({
-  apiName: "bindsOngakuSession",
+export const linkMediaProjectHasMusicSession = defineLink({
+  apiName: "mediaProjectHasMusicSession",
   one: {
     object: objMediaProject,
     metadata: {
-      apiName: "boundSessions",
-      displayName: "boundSessions",
-      pluralDisplayName: "boundSessions",
+      apiName: "musicSessions",
+      displayName: "musicSessions",
+      pluralDisplayName: "musicSessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objOngakuProject,
     metadata: {
-      apiName: "bindingProject",
-      displayName: "bindingProject",
-      pluralDisplayName: "bindingProject",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReferencesAsset = defineLink({
-  apiName: "referencesAsset",
+export const linkMediaProjectReferencesAsset = defineLink({
+  apiName: "mediaProjectReferencesAsset",
   one: {
     object: objMediaProject,
     metadata: {
@@ -287,8 +351,8 @@ export const linkReferencesAsset = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProducesRenderPlan = defineLink({
-  apiName: "producesRenderPlan",
+export const linkMediaProjectProducesRenderPlan = defineLink({
+  apiName: "mediaProjectProducesRenderPlan",
   one: {
     object: objMediaProject,
     metadata: {
@@ -310,10 +374,10 @@ export const linkProducesRenderPlan = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTracksPlayhead = defineLink({
-  apiName: "tracksPlayhead",
+export const linkEizoTimelineHasPlayheadPosition = defineLink({
+  apiName: "eizoTimelineHasPlayheadPosition",
   one: {
-    object: objMediaProject,
+    object: objEizoTimeline,
     metadata: {
       apiName: "playheadPositions",
       displayName: "playheadPositions",
@@ -324,20 +388,85 @@ export const linkTracksPlayhead = defineLink({
   toMany: {
     object: objPlayheadPosition,
     metadata: {
-      apiName: "trackedProject",
-      displayName: "trackedProject",
-      pluralDisplayName: "trackedProject",
+      apiName: "sourceTimeline",
+      displayName: "sourceTimeline",
+      pluralDisplayName: "sourceTimeline",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamiCreativeStudioToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiCreativeStudioGovernedRecords",
+      displayName: "kamiCreativeStudioGovernedRecords",
+      pluralDisplayName: "kamiCreativeStudioGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMediaProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamiCreativeStudioToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiCreativeStudioDomainItems",
+      displayName: "kamiCreativeStudioDomainItems",
+      pluralDisplayName: "kamiCreativeStudioDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMediaProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterAsset = defineCreateObjectAction({
+  objectType: objAssetRegistryEntry,
+  apiName: "register-asset",
+  displayName: "Register Asset",
+  description: "Registers a new media asset into the :media/assets registry for resolution by media projects.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    assetName: reqStr(),
+    assetType: reqStr(),
+    fileSizeBytes: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionValidateMediaProject = defineCreateObjectAction({
   objectType: objMediaProject,
   apiName: "validate-media-project",
   displayName: "Validate Media Project",
-  description: "Runs media/validate-project on a media project to check structural integrity and sync constraints.",
+  description: "Runs kami.media-project validation on the project, computing the validationDigest and checking timeline/music sync integrity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -356,51 +485,13 @@ export const actionGenerateRenderPlan = defineCreateObjectAction({
   objectType: objRenderPlan,
   apiName: "generate-render-plan",
   displayName: "Generate Render Plan",
-  description: "Invokes media/render-plan to produce a pure-data ffmpeg command vector for a given media project and output path.",
+  description: "Produces a pure ffmpeg command vector from the media project, timeline, and music session without side effects.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     outputPath: reqStr(),
     commandVector: reqStr(),
-    isApproved: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterAsset = defineCreateObjectAction({
-  objectType: objAssetRegistryEntry,
-  apiName: "register-asset",
-  displayName: "Register Asset",
-  description: "Registers a new asset in the :media/assets registry for resolution by media projects.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    assetName: reqStr(),
-    assetType: reqStr(),
-    fileSizeBytes: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputePlayheadPosition = defineCreateObjectAction({
-  objectType: objPlayheadPosition,
-  apiName: "compute-playhead-position",
-  displayName: "Compute Playhead Position",
-  description: "Calls media/playhead to derive frame, SMPTE, seconds, and music tick at a given position.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    frameNumber: reqInt(),
-    smpteTimecode: reqStr(),
-    secondsOffset: reqDbl(),
+    estimatedDurationSeconds: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +504,32 @@ export const actionApproveRenderPlan = defineCreateObjectAction({
   objectType: objRenderPlan,
   apiName: "approve-render-plan",
   displayName: "Approve Render Plan",
-  description: "Marks a render plan as approved for execution by the browser or fleet host.",
+  description: "Marks a render plan as approved, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     outputPath: reqStr(),
     commandVector: reqStr(),
-    isApproved: reqBool(),
+    estimatedDurationSeconds: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputePlayheadPosition = defineCreateObjectAction({
+  objectType: objPlayheadPosition,
+  apiName: "compute-playhead-position",
+  displayName: "Compute Playhead Position",
+  description: "Computes the derived transport position (frame, SMPTE, seconds, music tick) for a given timeline position.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    frame: reqInt(),
+    smpteTimecode: reqStr(),
+    seconds: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
